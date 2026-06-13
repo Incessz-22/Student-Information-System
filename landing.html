@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PUP iTech — Student Information System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:        #111110;
+  --ink-2:      #3d3b38;
+  --ink-3:      #787570;
+  --line:       #e0ddd9;
+  --line-2:     #ccc9c4;
+  --bg:         #faf9f7;
+  --bg-2:       #f3f1ed;
+  --white:      #ffffff;
+  --accent:     #A51C30;
+  --accent-bg:  #f7ecee;
+  --serif:      'EB Garamond', Georgia, serif;
+  --sans:       'DM Sans', system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+body { font-family: var(--sans); background: var(--bg); color: var(--ink); line-height: 1.65; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+
+/* ── Layout ── */
+.wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 40px; }
+
+/* ── Nav ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(250,249,247,0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-row {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 60px;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 12px;
+}
+.logo-mark {
+  width: 30px; height: 30px;
+  border: 1.5px solid var(--ink);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.logo-mark svg { width: 14px; height: 14px; stroke: var(--ink); stroke-width: 1.5; fill: none; }
+.logo-text { line-height: 1; }
+.logo-text .name { font-family: var(--serif); font-size: 1rem; font-weight: 600; color: var(--ink); }
+.logo-text .sub {
+  font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink-3); margin-top: 2px;
+}
+.nav-links { display: flex; align-items: center; gap: 36px; }
+.nav-links a { font-size: 0.8rem; font-weight: 500; color: var(--ink-3); transition: color 0.15s; }
+.nav-links a:hover { color: var(--ink); }
+.nav-signin {
+  font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em;
+  padding: 8px 20px;
+  background: var(--ink);
+  color: var(--bg);
+  border: none; cursor: pointer; transition: opacity 0.15s;
+  display: inline-block;
+}
+.nav-signin:hover { opacity: 0.82; }
+
+/* ── Hero ── */
+.hero {
+  padding: 160px 0 96px;
+  border-bottom: 1px solid var(--line);
+}
+.hero-inner {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: end;
+}
+.hero-label {
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink-3);
+  margin-bottom: 24px;
+  display: flex; align-items: center; gap: 10px;
+}
+.hero-label::before {
+  content: ''; display: block;
+  width: 24px; height: 1px; background: var(--line-2);
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(2.6rem, 4.5vw, 3.8rem);
+  font-weight: 500; line-height: 1.12;
+  color: var(--ink); letter-spacing: -0.01em;
+  margin-bottom: 32px;
+}
+.hero h1 em { font-style: italic; }
+.hero-cta {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 13px 28px;
+  background: var(--accent); color: #fff;
+  font-size: 0.82rem; font-weight: 600; letter-spacing: 0.04em;
+  transition: opacity 0.15s;
+}
+.hero-cta:hover { opacity: 0.88; }
+.hero-cta svg { width: 14px; height: 14px; stroke: #fff; stroke-width: 2; fill: none; }
+.hero-right { padding-bottom: 8px; }
+.hero-desc {
+  font-size: 1rem; font-weight: 300; color: var(--ink-2);
+  line-height: 1.8; margin-bottom: 40px; max-width: 400px;
+}
+.hero-stats {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  border-top: 1px solid var(--line);
+  padding-top: 32px; gap: 0;
+}
+.stat-item { padding-right: 24px; }
+.stat-item + .stat-item {
+  padding-left: 24px;
+  border-left: 1px solid var(--line);
+}
+.stat-num {
+  font-family: var(--serif);
+  font-size: 2rem; font-weight: 600; color: var(--ink); line-height: 1;
+  margin-bottom: 5px;
+}
+.stat-lbl {
+  font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink-3); font-weight: 500;
+}
+
+/* ── Section shared ── */
+section { border-bottom: 1px solid var(--line); }
+.sec-head { margin-bottom: 56px; }
+.sec-label {
+  font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--ink-3); font-weight: 600; margin-bottom: 14px;
+  display: block;
+}
+.sec-title {
+  font-family: var(--serif);
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 500; color: var(--ink); line-height: 1.2;
+}
+.sec-body {
+  font-size: 0.92rem; font-weight: 300; color: var(--ink-3);
+  line-height: 1.8; max-width: 480px; margin-top: 14px;
+}
+
+/* ── Lifecycle strip ── */
+.lifecycle-sec { padding: 72px 0; background: var(--ink); border-bottom: none; }
+.lifecycle-label {
+  font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: rgba(255,255,255,0.3); font-weight: 600; margin-bottom: 36px;
+  display: block;
+}
+.lifecycle-steps {
+  display: flex; align-items: flex-start; gap: 0;
+  overflow-x: auto; padding-bottom: 4px;
+}
+.lc-step {
+  flex: 1; min-width: 90px;
+  display: flex; flex-direction: column; align-items: center;
+  position: relative;
+}
+.lc-step:not(:last-child)::after {
+  content: '';
+  position: absolute; top: 11px; left: calc(50% + 14px);
+  width: calc(100% - 28px); height: 1px;
+  background: rgba(255,255,255,0.15);
+}
+.lc-dot {
+  width: 22px; height: 22px;
+  border: 1.5px solid rgba(255,255,255,0.25);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 14px; flex-shrink: 0;
+  background: transparent;
+}
+.lc-dot span {
+  width: 6px; height: 6px;
+  background: rgba(255,255,255,0.3);
+  display: block;
+}
+.lc-step.active .lc-dot {
+  border-color: var(--accent);
+  background: rgba(165,28,48,0.15);
+}
+.lc-step.active .lc-dot span { background: var(--accent); }
+.lc-name {
+  font-size: 0.64rem; font-weight: 500; letter-spacing: 0.06em;
+  text-transform: uppercase; color: rgba(255,255,255,0.3);
+  text-align: center; line-height: 1.4;
+}
+.lc-step.active .lc-name { color: rgba(255,255,255,0.7); }
+
+/* ── Features ── */
+.features-sec { padding: 96px 0; background: var(--white); }
+.feat-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--line);
+}
+.feat-item {
+  padding: 36px 32px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  transition: background 0.2s;
+}
+.feat-item:nth-child(3n) { border-right: none; }
+.feat-item:nth-child(7), .feat-item:nth-child(8), .feat-item:nth-child(9) { border-bottom: none; }
+.feat-item:hover { background: var(--bg); }
+.feat-n {
+  font-family: var(--serif); font-size: 0.85rem;
+  color: var(--line-2); margin-bottom: 20px;
+}
+.feat-item h3 {
+  font-family: var(--serif);
+  font-size: 1.12rem; font-weight: 600;
+  color: var(--ink); margin-bottom: 10px; line-height: 1.3;
+}
+.feat-item p {
+  font-size: 0.84rem; font-weight: 300;
+  color: var(--ink-3); line-height: 1.75;
+}
+
+/* ── Roles ── */
+.roles-sec { padding: 96px 0; background: var(--bg); }
+.roles-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+  margin-top: 56px;
+}
+.role-card {
+  border: 1px solid var(--line);
+  padding: 32px 26px;
+  background: var(--white);
+  transition: box-shadow 0.2s;
+}
+.role-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+.role-tag {
+  font-size: 0.63rem; letter-spacing: 0.1em; text-transform: uppercase;
+  font-weight: 600; color: var(--accent);
+  border: 1px solid var(--accent-bg);
+  background: var(--accent-bg);
+  padding: 3px 9px; display: inline-block;
+  margin-bottom: 18px;
+}
+.role-card h3 {
+  font-family: var(--serif); font-size: 1.1rem; font-weight: 600;
+  color: var(--ink); margin-bottom: 16px;
+}
+.role-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+.role-list li {
+  font-size: 0.8rem; color: var(--ink-3); font-weight: 300;
+  line-height: 1.5; padding-left: 14px; position: relative;
+}
+.role-list li::before {
+  content: '–'; position: absolute; left: 0;
+  color: var(--line-2); font-weight: 400;
+}
+
+/* ── Integrity block ── */
+.integrity-sec {
+  padding: 96px 0; background: var(--white);
+}
+.integrity-inner {
+  display: grid; grid-template-columns: 1fr 2fr; gap: 80px; align-items: start;
+}
+.integrity-points { display: flex; flex-direction: column; gap: 0; }
+.int-point {
+  padding: 28px 0;
+  border-top: 1px solid var(--line);
+}
+.int-point:last-child { border-bottom: 1px solid var(--line); }
+.int-point h4 {
+  font-family: var(--serif); font-size: 1.05rem; font-weight: 600;
+  color: var(--ink); margin-bottom: 8px;
+}
+.int-point p {
+  font-size: 0.83rem; font-weight: 300; color: var(--ink-3); line-height: 1.75;
+}
+
+/* ── Dark CTA ── */
+.cta-sec {
+  padding: 96px 0; background: var(--ink);
+  border-bottom: none;
+}
+.cta-inner {
+  display: flex; justify-content: space-between; align-items: center; gap: 48px;
+}
+.cta-left h2 {
+  font-family: var(--serif);
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 500; color: #fff; line-height: 1.2;
+  margin-bottom: 12px;
+}
+.cta-left p {
+  font-size: 0.92rem; font-weight: 300;
+  color: rgba(255,255,255,0.45); line-height: 1.75;
+  max-width: 400px;
+}
+.cta-btn {
+  flex-shrink: 0;
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 14px 32px;
+  background: #fff; color: var(--ink);
+  font-size: 0.82rem; font-weight: 600; letter-spacing: 0.04em;
+  transition: opacity 0.15s; white-space: nowrap;
+}
+.cta-btn:hover { opacity: 0.88; }
+.cta-btn svg { width: 14px; height: 14px; stroke: var(--ink); stroke-width: 2; fill: none; }
+
+/* ── Footer ── */
+footer {
+  background: var(--ink-2);
+  padding: 56px 0 36px;
+}
+.foot-top {
+  display: flex; justify-content: space-between;
+  gap: 48px; padding-bottom: 40px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  margin-bottom: 28px;
+}
+.foot-brand .name { font-family: var(--serif); font-size: 1.05rem; color: #fff; }
+.foot-brand .sub {
+  font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: rgba(255,255,255,0.3); margin-top: 4px;
+}
+.foot-desc { font-size: 0.8rem; color: rgba(255,255,255,0.3); line-height: 1.7; margin-top: 16px; max-width: 280px; font-weight: 300; }
+.foot-cols { display: flex; gap: 56px; }
+.foot-col h5 {
+  font-size: 0.63rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: rgba(255,255,255,0.25); margin-bottom: 16px; font-weight: 600;
+}
+.foot-col ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+.foot-col li a { font-size: 0.82rem; color: rgba(255,255,255,0.4); transition: color 0.15s; }
+.foot-col li a:hover { color: rgba(255,255,255,0.8); }
+.foot-bottom {
+  display: flex; justify-content: space-between; align-items: center;
+}
+.foot-bottom p { font-size: 0.74rem; color: rgba(255,255,255,0.2); }
+
+/* ── Reveal ── */
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.in { opacity: 1; transform: none; }
+.d1 { transition-delay: 0.08s; }
+.d2 { transition-delay: 0.16s; }
+.d3 { transition-delay: 0.24s; }
+
+/* ── Responsive ── */
+@media (max-width: 960px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+  .hero-right { max-width: 480px; }
+  .feat-grid { grid-template-columns: 1fr 1fr; }
+  .feat-item:nth-child(3n) { border-right: 1px solid var(--line); }
+  .feat-item:nth-child(2n) { border-right: none; }
+  .feat-item:nth-child(7), .feat-item:nth-child(8), .feat-item:nth-child(9) { border-bottom: none; }
+  .feat-item:nth-child(5), .feat-item:nth-child(6) { border-bottom: 1px solid var(--line); }
+  .roles-grid { grid-template-columns: 1fr 1fr; }
+  .integrity-inner { grid-template-columns: 1fr; gap: 40px; }
+  .cta-inner { flex-direction: column; align-items: flex-start; gap: 32px; }
+  .lc-name { font-size: 0.58rem; }
+}
+@media (max-width: 640px) {
+  .wrap { padding: 0 20px; }
+  .nav-links { display: none; }
+  .feat-grid { grid-template-columns: 1fr; }
+  .feat-item { border-right: none !important; border-bottom: 1px solid var(--line) !important; }
+  .feat-item:last-child { border-bottom: none !important; }
+  .roles-grid { grid-template-columns: 1fr; }
+  .foot-top { flex-direction: column; }
+  .foot-cols { flex-direction: column; gap: 32px; }
+  .foot-bottom { flex-direction: column; gap: 8px; text-align: center; }
+  .lifecycle-steps { gap: 0; }
+  .lc-name { display: none; }
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.wrap {
+  width: min(100%, 1120px);
+  max-width: 100%;
+  padding-left: 2.5rem;
+  padding-right: 2.5rem;
+}
+
+.nav-row,
+.hero-inner,
+.hero-stats,
+.feat-grid,
+.roles-grid,
+.integrity-inner,
+.cta-inner,
+.foot-top,
+.foot-cols,
+.foot-bottom {
+  min-width: 0;
+}
+
+.nav-row {
+  gap: 1rem;
+}
+
+.nav-logo,
+.nav-signin {
+  flex-shrink: 0;
+}
+
+.nav-links {
+  min-width: 0;
+  gap: 1.75rem;
+}
+
+.hero-inner {
+  grid-template-columns: minmax(0, 1.05fr) minmax(18rem, 0.95fr);
+  gap: 5rem;
+}
+
+.hero h1,
+.sec-title,
+.cta-left h2,
+.hero-desc,
+.sec-body,
+.foot-desc {
+  overflow-wrap: anywhere;
+}
+
+.hero-stats {
+  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+}
+
+.lifecycle-steps {
+  flex-wrap: wrap;
+  row-gap: 2rem;
+  overflow-x: visible;
+}
+
+.lc-step {
+  flex: 1 1 8rem;
+}
+
+.feat-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+}
+
+.roles-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+
+.integrity-inner {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+}
+
+@media (min-width: 1025px) {
+  .nav-links { display: flex; }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .wrap {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+
+  .nav-links {
+    gap: 1.25rem;
+  }
+
+  .hero {
+    padding: 8rem 0 5rem;
+  }
+
+  .hero-inner,
+  .integrity-inner {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .hero-right,
+  .hero-desc,
+  .sec-body {
+    max-width: none;
+  }
+
+  .lc-step:not(:last-child)::after {
+    display: none;
+  }
+
+  .features-sec,
+  .roles-sec,
+  .integrity-sec,
+  .cta-sec {
+    padding: 5rem 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .wrap {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .nav-row {
+    height: auto;
+    min-height: 3.75rem;
+    padding: 0.75rem 0;
+  }
+
+  .nav-logo {
+    min-width: 0;
+  }
+
+  .logo-text .sub {
+    display: none;
+  }
+
+  .nav-signin,
+  .hero-cta,
+  .cta-btn {
+    padding: 0.75rem 1rem;
+    justify-content: center;
+  }
+
+  .hero {
+    padding: 7rem 0 4rem;
+  }
+
+  .hero-inner,
+  .integrity-inner {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .hero h1 {
+    font-size: 2.35rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-desc {
+    max-width: none;
+    margin-bottom: 2rem;
+  }
+
+  .hero-stats {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding-top: 1.5rem;
+  }
+
+  .stat-item,
+  .stat-item + .stat-item {
+    padding-left: 0;
+    padding-right: 0;
+    border-left: none;
+  }
+
+  .lifecycle-sec,
+  .features-sec,
+  .roles-sec,
+  .integrity-sec,
+  .cta-sec {
+    padding: 4rem 0;
+  }
+
+  .lifecycle-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    position: relative;
+    padding-left: 1.25rem;
+  }
+
+  .lifecycle-steps::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    left: 31px;
+    width: 1px;
+    background: rgba(255,255,255,0.15);
+  }
+
+  .lc-step {
+    min-width: 0;
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .lc-dot {
+    margin-bottom: 0 !important;
+    background: var(--ink) !important;
+  }
+
+  .lc-step:not(:last-child)::after {
+    display: none;
+  }
+
+  .lc-name {
+    display: block;
+    font-size: 0.72rem;
+    text-align: left;
+  }
+
+  .sec-head {
+    margin-bottom: 2rem;
+  }
+
+  .feat-item,
+  .role-card {
+    padding: 1.5rem;
+  }
+
+  .cta-inner,
+  .foot-top,
+  .foot-bottom {
+    align-items: stretch;
+  }
+
+  .cta-btn,
+  .hero-cta {
+    width: 100%;
+  }
+
+  .foot-cols {
+    width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .wrap {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  /* lifecycle-steps grid override removed - now flex-column */
+
+  .nav-signin {
+    padding-left: 0.8rem;
+    padding-right: 0.8rem;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav>
+  <div class="wrap">
+    <div class="nav-row">
+      <div class="nav-logo">
+        <div class="logo-mark">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 3a12 12 0 0 1 3 9 12 12 0 0 1-3 9 12 12 0 0 1-3-9 12 12 0 0 1 3-9z"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <div class="name">PUP iTech</div>
+          <div class="sub">Student Information System</div>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a href="#lifecycle">Workflow</a>
+        <a href="#features">Features</a>
+        <a href="#roles">Roles</a>
+        <a href="#about">Standards</a>
+      </div>
+      <a href="/auth/login.php" class="nav-signin">Sign In</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <div class="hero-label reveal">Polytechnic University of the Philippines</div>
+        <h1 class="reveal d1">From enrollment<br>to transcript, <em>in one place.</em></h1>
+        <a href="/auth/login.php" class="hero-cta reveal d2">
+          Access the System
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="hero-right reveal d1">
+        <p class="hero-desc">
+          A unified platform governing the full academic lifecycle — scheduling, enrollment, grade encoding, and transcript generation — built for the PUP iTech community.
+        </p>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-num">4</div>
+            <div class="stat-lbl">User Roles</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">18+</div>
+            <div class="stat-lbl">Modules</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">25–26</div>
+            <div class="stat-lbl">Active A.Y.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Academic Lifecycle -->
+<section class="lifecycle-sec" id="lifecycle">
+  <div class="wrap">
+    <span class="lifecycle-label">Academic Lifecycle</span>
+    <div class="lifecycle-steps">
+      <div class="lc-step active">
+        <div class="lc-dot"><span></span></div>
+        <div class="lc-name">Term Setup</div>
+      </div>
+      <div class="lc-step active">
+        <div class="lc-dot"><span></span></div>
+        <div class="lc-name">Offerings &amp; Scheduling</div>
+      </div>
+      <div class="lc-step active">
+        <div class="lc-dot"><span></span></div>
+        <div class="lc-name">Enrollment Open</div>
+      </div>
+      <div class="lc-step active">
+        <div class="lc-dot"><span></span></div>
+        <div class="lc-name">Registrar Approval</div>
+      </div>
+      <div class="lc-step active">
+        <div class="lc-dot"><span></span></div>
+        <div class="lc-name">Classes Conducted</div>
+      </div>
+      <div class="lc-step active">
+        <div class="lc-dot"><span></span></div>
+        <div class="lc-name">Grade Encoding</div>
+      </div>
+      <div class="lc-step active">
+        <div class="lc-dot"><span></span></div>
+        <div class="lc-name">Grade Review</div>
+      </div>
+      <div class="lc-step active">
+        <div class="lc-dot"><span></span></div>
+        <div class="lc-name">Grades Posted</div>
+      </div>
+      <div class="lc-step active">
+        <div class="lc-dot"><span></span></div>
+        <div class="lc-name">Transcript Release</div>
+      </div>
+      <div class="lc-step">
+        <div class="lc-dot"><span></span></div>
+        <div class="lc-name">Term Archived</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="features-sec" id="features">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-label">Core Modules</span>
+      <h2 class="sec-title">Everything the institution needs,<br>in one place.</h2>
+    </div>
+    <div class="feat-grid reveal d1">
+      <div class="feat-item">
+        <div class="feat-n">01</div>
+        <h3>Scheduling</h3>
+        <p>Admins create class offerings and assign faculty to sections. Conflict detection prevents double-booking of rooms, faculty, and time slots before enrollment opens.</p>
+      </div>
+      <div class="feat-item">
+        <div class="feat-n">02</div>
+        <h3>Enrollment</h3>
+        <p>Students submit enrollment requests within defined periods. Prerequisite checks and capacity limits are enforced automatically; full classes place students on a waitlist.</p>
+      </div>
+      <div class="feat-item">
+        <div class="feat-n">03</div>
+        <h3>Enrollment Management</h3>
+        <p>Registrars review pending requests, approve or reject submissions, and manage waitlisted students — with a full view of section capacity across all offerings.</p>
+      </div>
+      <div class="feat-item">
+        <div class="feat-n">04</div>
+        <h3>Grade Encoding</h3>
+        <p>Faculty encode grades through a structured draft-and-submit workflow. No grade reaches the permanent record without passing through registrar review first.</p>
+      </div>
+      <div class="feat-item">
+        <div class="feat-n">05</div>
+        <h3>Grade Review &amp; Posting</h3>
+        <p>Registrars review submitted grade sheets and post finalized grades. Once posted, grades become part of the immutable academic record — no silent overrides.</p>
+      </div>
+      <div class="feat-item">
+        <div class="feat-n">06</div>
+        <h3>GWA &amp; Honors</h3>
+        <p>Semester GWA is computed automatically with NSTP subjects excluded. The system evaluates President's List and Dean's List standing based on configurable thresholds.</p>
+      </div>
+      <div class="feat-item">
+        <div class="feat-n">07</div>
+        <h3>Transcript of Records</h3>
+        <p>Students request official TORs through the system. Registrars validate eligibility, process the request, and release the transcript — with full grade history and honors designations.</p>
+      </div>
+      <div class="feat-item">
+        <div class="feat-n">08</div>
+        <h3>Programs &amp; Subject Catalog</h3>
+        <p>Admins maintain all nine diploma programs, subject offerings, unit values, year levels, semester assignments, prerequisite chains, and NSTP flags from a central catalog.</p>
+      </div>
+      <div class="feat-item">
+        <div class="feat-n">09</div>
+        <h3>Bin &amp; Soft Delete</h3>
+        <p>Deleted records are moved to a 30-day recovery bin rather than removed permanently. Registrars and admins can restore or permanently purge records from a dedicated bin view.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Roles -->
+<section class="roles-sec" id="roles">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-label">Role-Based Access</span>
+      <h2 class="sec-title">One system, four distinct portals.</h2>
+      <p class="sec-body">Each role sees exactly what it needs — no more, no less. Access is enforced at the session level on every request.</p>
+    </div>
+    <div class="roles-grid">
+      <div class="role-card reveal">
+        <span class="role-tag">Student</span>
+        <h3>The Learner</h3>
+        <ul class="role-list">
+          <li>Submit enrollment requests</li>
+          <li>View semester schedule</li>
+          <li>Monitor grades and GWA</li>
+          <li>Check honors standing</li>
+          <li>Request official transcripts</li>
+          <li>Track transcript request status</li>
+        </ul>
+      </div>
+      <div class="role-card reveal d1">
+        <span class="role-tag">Faculty</span>
+        <h3>The Educator</h3>
+        <ul class="role-list">
+          <li>View assigned class sections</li>
+          <li>Access enrolled student lists</li>
+          <li>Draft and submit grade sheets</li>
+          <li>Monitor grade submission status</li>
+        </ul>
+      </div>
+      <div class="role-card reveal d2">
+        <span class="role-tag">Registrar</span>
+        <h3>The Gatekeeper</h3>
+        <ul class="role-list">
+          <li>Open and close enrollment periods</li>
+          <li>Approve or reject enrollment requests</li>
+          <li>Review and post faculty grade sheets</li>
+          <li>Process and release transcript requests</li>
+          <li>Manage student and user records</li>
+          <li>Oversee the bin and record recovery</li>
+        </ul>
+      </div>
+      <div class="role-card reveal d3">
+        <span class="role-tag">Admin</span>
+        <h3>The Architect</h3>
+        <ul class="role-list">
+          <li>Configure programs and subject catalog</li>
+          <li>Create sections and class offerings</li>
+          <li>Build and manage schedules</li>
+          <li>Assign faculty to sections</li>
+          <li>Administer all user accounts</li>
+          <li>Post system-wide announcements</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Integrity -->
+<section class="integrity-sec" id="about">
+  <div class="wrap">
+    <div class="integrity-inner">
+      <div class="reveal">
+        <span class="sec-label">Academic Standards</span>
+        <h2 class="sec-title">Built on integrity.</h2>
+        <p class="sec-body" style="margin-top:16px">The system enforces institutional standards in code, not just policy.</p>
+      </div>
+      <div class="integrity-points">
+        <div class="int-point reveal">
+          <h4>Prerequisite Enforcement</h4>
+          <p>No student may enroll in an advanced subject without verified passing grades in all prerequisite courses. This is checked programmatically at every enrollment submission — not left to manual review.</p>
+        </div>
+        <div class="int-point reveal d1">
+          <h4>Draft–Submit–Post Grade Workflow</h4>
+          <p>Faculty grades pass through three distinct stages before becoming permanent: a faculty-editable draft, a submitted state under registrar review, and a locked posted state. No grade skips a stage.</p>
+        </div>
+        <div class="int-point reveal d2">
+          <h4>Immutable Posted Grades</h4>
+          <p>Once a grade is posted by the registrar, it becomes part of the permanent academic record. Any correction requires a formal re-review — no silent overwrites are possible after posting.</p>
+        </div>
+        <div class="int-point reveal d3">
+          <h4>President's and Dean's List</h4>
+          <p>Honors thresholds are configurable by the administrator. The system evaluates each student's GWA — with NSTP subjects excluded from the computation — and surfaces recognition automatically on the dashboard.</p>
+        </div>
+        <div class="int-point reveal">
+          <h4>Soft-Delete with Recovery Window</h4>
+          <p>No record is permanently destroyed on first deletion. A 30-day bin gives authorized staff a recovery window before purge, reducing the risk of irreversible data loss from accidental actions.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-sec">
+  <div class="wrap">
+    <div class="cta-inner">
+      <div class="cta-left reveal">
+        <h2>Ready to get started?</h2>
+        <p>Sign in with your institutional credentials to access your role-specific dashboard.</p>
+      </div>
+      <a href="/auth/login.php" class="cta-btn reveal d1">
+        Sign In to PUP iTech
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="name">PUP iTech</div>
+        <div class="sub">Student Information System</div>
+        <p class="foot-desc">The official academic management platform for the Polytechnic University of the Philippines — College of Information Technology.</p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h5>System</h5>
+          <ul>
+            <li><a href="#lifecycle">Workflow</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#roles">User Roles</a></li>
+            <li><a href="#about">Standards</a></li>
+            <li><a href="/auth/login.php">Sign In</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h5>Institution</h5>
+          <ul>
+            <li><a href="https://www.pup.edu.ph" target="_blank" rel="noopener">PUP Official Site</a></li>
+            <li><a href="#">Registrar's Office</a></li>
+            <li><a href="#">IT Support</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2026 Polytechnic University of the Philippines — iTech SIS. All rights reserved.</p>
+      <p>Academic Year 2025–2026</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: 0.1, rootMargin: '0px 0px -32px 0px' });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+  });
+});
+</script>
+</body>
+</html>
